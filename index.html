@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mini Donuts da Magda</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <img class="logo" src="logo.png" alt="Logo Mini Donuts">
+        <div class="brand-text">
+          <h1>Mini Donuts</h1>
+          <p>Feitos com carinho</p>
+        </div>
+      </div>
+      <nav class="site-nav">
+        <a href="#cardapio" class="nav-link btn-pill">Cardápio</a>
+        <a href="#localizacao" class="nav-link">Localização</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container" id="home">
+      <div class="hero-content">
+        <h2>Donuts feitos com amor e ingredientes de qualidade!</h2>
+        <p>Perfeitos para festas, eventos e momentos especiais.</p>
+      </div>
+      <div class="hero-gallery">
+        <img src="image.png" alt="Donuts coloridos" />
+      </div>
+    </section>
+
+ <section class="cardapio container" id="cardapio">
+  <h2 class="section-title">🍩 Cardápio</h2>
+
+  <div class="menu-gallery">
+    <article class="menu-card"><img src="img2.png" alt="Donut 1"></article>
+    <article class="menu-card"><img src="img3.png" alt="Donut 2"></article>
+  </div>
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <img id="lightbox-img" src="" alt="Imagem ampliada">
+  </div>
+</section>
+
+
+    <section class="location container" id="localizacao">
+      <h2 class="section-title">📍 Localização</h2>
+      <div class="loc-card">
+        <p>Rua Miramar nº51, Santa Luzia — Ribeirão Pires</p>
+      </div>
+      <div class="map-wrap">
+        <iframe
+          title="mapa"
+          src="https://www.google.com/maps?q=Ribeir%C3%A3o+Pires&output=embed"
+          loading="lazy"></iframe>
+      </div>
+    </section>
+
+    <section class="contact container" id="contato">
+      <h2 class="section-title"> Entre em Contato</h2>
+      <p class="contact-desc">Envie seu pedido, dúvida ou encomenda especial. Responderemos o mais rápido possível!</p>
+
+      <form id="contactForm" class="contact-form">
+        <input type="text" name="nome" placeholder="Seu nome completo" required>
+        <input type="email" name="email" placeholder="Seu e-mail" required>
+        <input type="tel" name="telefone" placeholder="WhatsApp (00) 00000-0000">
+        <textarea name="mensagem" rows="4" placeholder="Escreva sua mensagem"></textarea>
+        <button type="submit" class="btn-pill">Enviar Mensagem</button>
+      </form>
+
+      <div class="contact-info">
+        <p><strong>Telefone:</strong> (11) 97431-5887</p>
+        <p><strong>Instagram:</strong> @minidonutsmagda</p>
+        <p class="muted">Respostas via WhatsApp em até 24h</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="year"></span> Mini Donuts — Todos os direitos reservados</p>
+  </footer>
+
+  <script>
+    
+  // Lightbox simples
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const galleryImages = document.querySelectorAll('.menu-card img');
+
+  galleryImages.forEach(img => {
+    img.addEventListener('click', () => {
+      lightboxImg.src = img.src;
+      lightbox.style.display = 'flex';
+    });
+  });
+
+  // Fechar ao clicar no fundo
+  lightbox.addEventListener('click', () => {
+    lightbox.style.display = 'none';
+  });
+
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('contactForm').addEventListener('submit', e => {
+      e.preventDefault();
+      alert('Obrigado! Sua mensagem foi enviada (simulação).');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
